@@ -62,7 +62,7 @@ if (!window.ADT) {
             for (let k of Object.getOwnPropertyNames(cls.prototype)) {
                 if(typeof cls.prototype[k] !== 'function')
                     continue;
-                let f = parseLisp(`(call (get __do) (this [object]) ${k} (this [inputs]))`);
+                let f = parseLisp(`(call (get __do) (this [object]) ${JSON.stringify(k)} (this [inputs]))`);
                 f.inputs = this.getInputNames(cls.prototype[k]);
                 proto.bind(k, f);
             }
@@ -71,4 +71,5 @@ if (!window.ADT) {
         }
     }
     window.ADT = ADT;
+    ADT.parseLisp = parseLisp;
 }
