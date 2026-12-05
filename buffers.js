@@ -1,14 +1,14 @@
 (()=>{
 
     try{
-        window.SharedArrayBuffer||= new WebAssembly.Memory({
+        self.SharedArrayBuffer||= new WebAssembly.Memory({
             initial:0,
             maximum:1,
             shared:true
         }).buffer.constructor;
     }catch(err){
         console.log("so, no shared array buffers T_T");
-        window.SharedArrayBuffer = function(){
+        self.SharedArrayBuffer = function(){
             if(new.target){
                 throw new Error("sadly, shared array buffers are not allowed at all");
             }
@@ -311,7 +311,7 @@
         }
     }
     ADT.init(Buffer);
-    window.Buffer = Buffer;
+    self.Buffer = Buffer;
     
     SnapExtensions.primitives.set(
         'buf_new(count)',
