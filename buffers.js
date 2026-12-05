@@ -311,6 +311,10 @@
         }
     }
     ADT.init(Buffer);
+    Buffer.prototype.transmit
+    Buffer.prototype.transmit = function(){
+        return {constructData:[this._bytes],objectData:{},species:'Buffer'}
+    }
     self.Buffer = Buffer;
     
     SnapExtensions.primitives.set(
