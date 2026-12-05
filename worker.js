@@ -41,7 +41,7 @@
     class WorkerADT extends ADT{
         worker = new Worker('https://wakerwant.github.io/Snap/worker.js');
         constructor(xml){
-            worker.postMessage([{
+            this.worker.postMessage([{
                 type:'load',
                 payload:xml
             }]);
@@ -82,7 +82,7 @@
             return packetArray;
         }
         broadcast(name,data){
-            worker.postMessage([{
+            this.worker.postMessage([{
                 type:'load',
                 message:name,
                 payload:this.__package(data)
