@@ -68,5 +68,5 @@
             (report (get result))
         )`)))
     })()
-    window.PromiseWrapper = PromiseWrapper
+    self.PromiseWrapper = PromiseWrapper
 })()
