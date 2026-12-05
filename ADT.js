@@ -70,6 +70,6 @@ if (!window.ADT) {
             cls.proto = proto;
         }
     }
-    window.ADT = ADT;
+    self.ADT = ADT;
     ADT.parseLisp = parseLisp;
 }
