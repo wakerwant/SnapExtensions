@@ -670,11 +670,11 @@
 
             this.evaluate(action, new List(), true);
     }
-    window.WasmInstance = WasmInstance;
-    window.WasmMemory   = WasmMemory;
-    window.WasmGlobal   = WasmGlobal;
-    window.WasmTable    = WasmTable;
-    window.WasmTag      = WasmTag;
-    window.WasmError    = WasmError;
-    window.WasmModule   = WasmModule;
+    self.WasmInstance = WasmInstance;
+    self.WasmMemory   = WasmMemory;
+    self.WasmGlobal   = WasmGlobal;
+    self.WasmTable    = WasmTable;
+    self.WasmTag      = WasmTag;
+    self.WasmError    = WasmError;
+    self.WasmModule   = WasmModule;
 })()
