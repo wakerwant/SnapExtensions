@@ -1,5 +1,31 @@
 (()=>{
-    if(self.window)
+    if(self.window){
+        function decodePacket(packet){
+            let packetObjects = packet;
+            while(packetObjects.find(v=>v.constructor === Object)){
+                for(let i = 0; i < packetObjects.length; i++){
+                    let packet = packetObjects[i];
+                    let object = packet.constructor !== Object ? packet
+                        : packet.species === 'list' ? new List([])
+                        : Object.assign(new self[packet.species](packet.constructData),packet.objectData);
+                    if (object instanceof List){
+                        object.___p_data = packet.data;
+                    }
+                }
+            }
+            for(let i = 0; i < packetObjects[i]; i++){
+                let object = packetObjects[i];
+                if(object.constructor === List){
+                    let packet = object.___p_data;
+                    object.contents = [];
+                    for(let j = 0; j < packet.data.length; j++){
+                        let data = packetObjects[packet.data[j]];
+                        object.contents.push(data);
+                    }
+                }
+            }
+            return packetObjects[0];
+        }
         self.onmessage = e=>{
             let data = e.data[0];
             switch(data.type){
@@ -11,6 +37,7 @@
                     break;
             }
         }
+    }
     class WorkerADT extends ADT{
         worker = new Worker('https://wakerwant.github.io/Snap/worker.js');
         constructor(xml){
